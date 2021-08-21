@@ -1,0 +1,27 @@
+.log-jamulus-stats.py
+[source,python]
+----
+#!/usr/bin/env python3
+import json
+import time
+
+now = int(time.time() * 1000)
+jammers = ""
+cpustats = []
+
+try:
+    with open("/tmp/jamulus-status.html", "r") as f:
+        jammers = f.read()
+except:
+    pass
+
+with open("/proc/stat", "r") as f:
+    cpustats = [l for l in f.readlines() if l.startswith("cpu") and not l.startswith("cpu ")]
+
+print(json.dumps([now, jammers, cpustats]))
+----
+
+.crontab
+----
+* * * * *  python3 ~/log-jamulus-stats.py >> jamulus-stats.log
+----
