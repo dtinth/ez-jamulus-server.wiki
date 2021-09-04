@@ -8,3 +8,10 @@ curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo 
 sudo apt update
 sudo apt install caddy
 ----
+
+== Symlink
+
+[source,shell]
+----
+sudo ln -s /var/run/jamulus/status.html /usr/share/caddy/status.html
+----
