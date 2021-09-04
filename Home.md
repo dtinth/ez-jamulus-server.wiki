@@ -1,1 +1,2 @@
-Welcome to the ez-jamulus-server wiki!
+- [[Measuring Jamulus server load]]
+- [[Expose status]]
