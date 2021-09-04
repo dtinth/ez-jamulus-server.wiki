@@ -10,7 +10,7 @@ jammers = ""
 cpustats = []
 
 try:
-    with open("/tmp/jamulus-status.html", "r") as f:
+    with open("/var/run/jamulus/status.html", "r") as f:
         jammers = f.read()
 except:
     pass
